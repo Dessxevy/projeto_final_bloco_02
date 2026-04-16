@@ -1,6 +1,6 @@
 import {Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Put} from "@nestjs/common";
 import { MedicamentosService } from "../service/categoria.service";
-import { Medicamentos } from "../entity/categoria.entity";
+import { Medicamentos } from "../entity/categoria.entities";
 
 @Controller("/medicamentos")
 export class MedicamentosController {

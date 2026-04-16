@@ -1,5 +1,6 @@
 import { IsNotEmpty } from "class-validator";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Fornecedor } from "../../fornecedor/entities/fornecedor.entity";
 
 @Entity({ name: "tb_medicamentos" })
 export class Medicamentos {
@@ -31,4 +32,6 @@ export class Medicamentos {
     @Column("decimal", { precision: 10, scale: 2 })
     preco!: number;
 
+    @ManyToOne(() => Fornecedor, (fornecedor) => fornecedor.medicamentos)
+    fornecedor!: Fornecedor;
 }
